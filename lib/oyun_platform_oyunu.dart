@@ -5,11 +5,10 @@ import 'package:arcade_motoru/platform.dart';
 import 'package:flutter/material.dart';
 import 'package:studio_core/app/arcade_stage.dart';
 import 'package:studio_core/app/game_api.dart';
-import 'package:studio_core/core/game_rules.dart';
 
 const platformId = 'oyun-platform-oyunu';
 
-final platformRules = platformRules(platformId);
+final platformGameRules = platformRules(platformId);
 
 final platformConfig = GameConfig(
   gameId: platformId,
@@ -85,10 +84,10 @@ final platformConfig = GameConfig(
     ],
   seedColor: const Color(0xFF52B788),
   icon: Icons.terrain,
-  rules: platformRules,
+  rules: platformGameRules,
   buildPlay: (ctx) => ArcadeStage(
     ctx: ctx,
-    create: () => platformRules.createSim((ctx.generated as GeneratedLevel).puzzle),
+    create: () => platformGameRules.createSim(ctx.generated.puzzle),
     paint: (c, s, p, t) {
       arcadeLang = ctx.lang;
       paintSide(c, s, p, t);

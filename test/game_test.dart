@@ -12,10 +12,10 @@ void main() {
   });
 
   test('bölümler üretilir ve bot tarafından geçilir', timeout: const Timeout(Duration(minutes: 10)), () {
-    expect(platformRules.levelCount, 100000);
-    final planner = LevelPlanner(gameId: platformId, optionalMechanics: platformRules.optionalMechanics);
+    expect(platformGameRules.levelCount, 100000);
+    final planner = LevelPlanner(gameId: platformId, optionalMechanics: platformGameRules.optionalMechanics);
     for (final lv in [1, 77, 1500, 33333, 99999]) {
-      expect(platformRules.build(planner.spec(lv)).validation.ok, isTrue, reason: 'bölüm $lv');
+      expect(platformGameRules.build(planner.spec(lv)).validation.ok, isTrue, reason: 'bölüm $lv');
     }
   });
 }
